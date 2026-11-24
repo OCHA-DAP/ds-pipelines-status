@@ -1,11 +1,48 @@
 {
-  "generated_at": "2026-11-23T06:07:41.981703Z",
+  "generated_at": "2026-11-24T06:06:51.703664Z",
   "warnings": {
     "untagged_scheduled": [],
     "no_job_policy": []
   },
   "untagged_jobs": 28,
   "pipelines": [
+    {
+      "name": "Storm Alert (South-West Indian Ocean) - LIVE, OCHA-internal, from branch",
+      "description": "OCHA-internal South-West Indian Ocean (RSMC La R\u00e9union / M\u00e9t\u00e9o-France) storm email, run from branch feat/swio of ds-storms-alerts (stacked on the South Pacific PR #46) until those PRs merge. Every email goes to the private Listmonk list 149 'Storm Alerts - South-West Indian Ocean' only. Runs 45 min after each M\u00e9t\u00e9o-France ingest (job 761566935367022). Replace with a bundle job at merge.",
+      "tasks": [
+        {
+          "name": "run_alert",
+          "git_url": "https://github.com/OCHA-DAP/ds-storms-alerts.git"
+        }
+      ],
+      "schedule": "At 02:30, 08:30, 14:30 and 20:30 UTC",
+      "last_run": {
+        "start": "2026-11-24T02:30:03.376000Z",
+        "end": "2026-11-24T02:35:00.965000Z",
+        "duration_min": 4,
+        "status": "success"
+      },
+      "tags": [
+        "alert"
+      ],
+      "hazard": [
+        "tropical-cyclone"
+      ],
+      "kb": "storms-alerts",
+      "paused": false,
+      "data_mode": "prod",
+      "compute": [
+        "Job Compute (single node)"
+      ],
+      "duration": {
+        "median_sec": 463,
+        "p25_sec": 298,
+        "p75_sec": 466,
+        "n": 3
+      },
+      "output_schemas": [],
+      "blob_storage": []
+    },
     {
       "name": "MFR Ingest (RSMC La R\u00e9union)",
       "description": "Load M\u00e9t\u00e9o-France La R\u00e9union tropical cyclone forecast tracks (South-West Indian Ocean) from the meteofr blob copy into storms.mfr_*, then compute their wind swaths and population exposure",
@@ -25,9 +62,9 @@
       ],
       "schedule": "At 01:45, 07:45, 13:45 and 19:45 UTC",
       "last_run": {
-        "start": "2026-11-23T01:45:03.005000Z",
-        "end": "2026-11-23T02:05:09.306000Z",
-        "duration_min": 20,
+        "start": "2026-11-24T01:45:02.210000Z",
+        "end": "2026-11-24T02:13:08.123000Z",
+        "duration_min": 28,
         "status": "success"
       },
       "tags": [
@@ -43,10 +80,10 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 1206,
-        "p25_sec": 1187,
-        "p75_sec": 1236,
-        "n": 15
+        "median_sec": 1227,
+        "p25_sec": 1193,
+        "p75_sec": 1332,
+        "n": 19
       },
       "output_schemas": [
         {
@@ -215,19 +252,19 @@
             }
           ],
           "row_count": 3772,
-          "size_mb": 4.39,
+          "size_mb": 4.42,
           "timestamp_ranges": {
             "issued_time": {
               "min": "2010-10-25T12:00:00",
-              "max": "2026-11-11T12:00:00"
+              "max": "2026-11-24T00:00:00"
             },
             "update_time": {
               "min": "2010-10-25T16:07:00",
-              "max": "2026-11-17T09:34:32"
+              "max": "2026-11-24T00:02:59"
             },
             "ingested_at": {
               "min": "2026-11-19T15:45:30.786707",
-              "max": "2026-11-19T16:05:52.162946"
+              "max": "2026-11-24T01:53:00.338592"
             }
           },
           "stage": "prod"
@@ -424,15 +461,15 @@
             }
           ],
           "row_count": 56551,
-          "size_mb": 33.02,
+          "size_mb": 33.03,
           "timestamp_ranges": {
             "issued_time": {
               "min": "2010-10-25T12:00:00",
-              "max": "2026-11-11T12:00:00"
+              "max": "2026-11-24T00:00:00"
             },
             "valid_time": {
               "min": "2010-10-25T12:00:00",
-              "max": "2026-11-11T12:00:00"
+              "max": "2026-11-28T18:00:00"
             }
           },
           "stage": "prod"
@@ -522,24 +559,24 @@
               "nullable": true
             }
           ],
-          "row_count": 6648,
-          "size_mb": 6.47,
+          "row_count": 6653,
+          "size_mb": 6.48,
           "timestamp_ranges": {
             "source_modified": {
               "min": "2024-11-21T15:22:43",
-              "max": "2026-11-23T01:29:53"
+              "max": "2026-11-24T01:28:30"
             },
             "first_seen": {
               "min": "2026-11-19T15:45:30.786707",
-              "max": "2026-11-19T16:05:52.162946"
+              "max": "2026-11-24T01:53:00.647569"
             },
             "last_seen": {
               "min": "2026-11-19T15:52:51.611749",
-              "max": "2026-11-23T01:53:52.146460"
+              "max": "2026-11-24T01:53:00.658416"
             },
             "issued_time": {
               "min": "2010-10-25T12:00:00",
-              "max": "2026-11-11T12:00:00"
+              "max": "2026-11-24T00:00:00"
             }
           },
           "stage": "prod"
@@ -573,11 +610,11 @@
           "timestamp_ranges": {
             "issued_time": {
               "min": "2026-10-20T18:00:00",
-              "max": "2026-11-08T12:00:00"
+              "max": "2026-11-24T00:00:00"
             },
             "completed_at": {
               "min": "2026-11-19T17:42:22.016495",
-              "max": "2026-11-19T19:06:08.310138"
+              "max": "2026-11-24T02:02:00.251591"
             }
           },
           "stage": "prod"
@@ -596,8 +633,8 @@
       ],
       "schedule": "At 20 minutes past the hour UTC",
       "last_run": {
-        "start": "2026-11-23T05:20:03.491000Z",
-        "end": "2026-11-23T05:27:50.031000Z",
+        "start": "2026-11-24T05:20:02.171000Z",
+        "end": "2026-11-24T05:27:31.812000Z",
         "duration_min": 7,
         "status": "success"
       },
@@ -614,9 +651,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 461,
-        "p25_sec": 438,
-        "p75_sec": 468,
+        "median_sec": 456,
+        "p25_sec": 420,
+        "p75_sec": 474,
         "n": 20
       },
       "output_schemas": [],
@@ -670,9 +707,9 @@
       ],
       "schedule": "At 16:30 UTC",
       "last_run": {
-        "start": "2026-11-22T16:30:03.780000Z",
-        "end": "2026-11-22T16:37:25.251000Z",
-        "duration_min": 7,
+        "start": "2026-11-23T16:30:04.776000Z",
+        "end": "2026-11-23T16:38:35.118000Z",
+        "duration_min": 8,
         "status": "success"
       },
       "tags": [
@@ -688,10 +725,10 @@
         "Job Compute"
       ],
       "duration": {
-        "median_sec": 515,
-        "p25_sec": 470,
-        "p75_sec": 589,
-        "n": 15
+        "median_sec": 512,
+        "p25_sec": 471,
+        "p75_sec": 582,
+        "n": 16
       },
       "output_schemas": [],
       "blob_storage": []
@@ -791,8 +828,8 @@
       ],
       "schedule": "At 06:15 UTC",
       "last_run": {
-        "start": "2026-11-22T06:15:02.841000Z",
-        "end": "2026-11-22T06:23:26.872000Z",
+        "start": "2026-11-23T06:15:02.080000Z",
+        "end": "2026-11-23T06:23:28.769000Z",
         "duration_min": 8,
         "status": "success"
       },
@@ -809,9 +846,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 480,
+        "median_sec": 490,
         "p25_sec": 435,
-        "p75_sec": 513,
+        "p75_sec": 514,
         "n": 20
       },
       "output_schemas": [],
@@ -1353,7 +1390,7 @@
           "container": "projects",
           "prefix": "ds-onegms-sharepoint-feeds/sharepoint",
           "stage": "dev",
-          "blob_size_mb": 27.32,
+          "blob_size_mb": 27.38,
           "blob_count": 27
         }
       ]
@@ -1425,9 +1462,9 @@
       ],
       "schedule": "At 05:00 and 17:00 UTC",
       "last_run": {
-        "start": "2026-11-23T05:00:06.726000Z",
-        "end": "2026-11-23T05:11:25.043000Z",
-        "duration_min": 11,
+        "start": "2026-11-24T05:00:03.893000Z",
+        "end": "2026-11-24T05:09:28.573000Z",
+        "duration_min": 9,
         "status": "success"
       },
       "tags": [
@@ -1443,9 +1480,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 626,
-        "p25_sec": 565,
-        "p75_sec": 676,
+        "median_sec": 592,
+        "p25_sec": 562,
+        "p75_sec": 653,
         "n": 20
       },
       "output_schemas": [],
@@ -1454,7 +1491,7 @@
           "container": "projects",
           "prefix": "ds-onegms-sharepoint-feeds/sharepoint",
           "stage": "dev",
-          "blob_size_mb": 27.32,
+          "blob_size_mb": 27.38,
           "blob_count": 27
         }
       ]
@@ -1500,7 +1537,7 @@
           "container": "projects",
           "prefix": "ds-onegms-sharepoint-feeds/sharepoint",
           "stage": "dev",
-          "blob_size_mb": 27.32,
+          "blob_size_mb": 27.38,
           "blob_count": 27
         }
       ]
@@ -1609,7 +1646,7 @@
       ],
       "schedule": "At 06:00 UTC",
       "last_run": {
-        "start": "2026-11-23T06:00:03.446000Z",
+        "start": "2026-11-24T06:00:04.164000Z",
         "end": null,
         "duration_min": null,
         "status": "running"
@@ -1652,8 +1689,8 @@
       ],
       "schedule": "At 02:00, 08:00, 14:00 and 20:00 UTC",
       "last_run": {
-        "start": "2026-11-23T02:00:05.164000Z",
-        "end": "2026-11-23T02:09:00.156000Z",
+        "start": "2026-11-24T02:00:05.441000Z",
+        "end": "2026-11-24T02:08:26.245000Z",
         "duration_min": 8,
         "status": "success"
       },
@@ -1668,7 +1705,7 @@
       "duration": {
         "median_sec": 492,
         "p25_sec": 457,
-        "p75_sec": 510,
+        "p75_sec": 506,
         "n": 20
       },
       "output_schemas": [],
@@ -1685,9 +1722,9 @@
       ],
       "schedule": "At 16:00 UTC",
       "last_run": {
-        "start": "2026-11-22T16:00:05.102000Z",
-        "end": "2026-11-22T16:08:31.976000Z",
-        "duration_min": 8,
+        "start": "2026-11-23T16:00:07.203000Z",
+        "end": "2026-11-23T16:07:15.547000Z",
+        "duration_min": 7,
         "status": "success"
       },
       "tags": [
@@ -1704,7 +1741,7 @@
       ],
       "duration": {
         "median_sec": 486,
-        "p25_sec": 444,
+        "p25_sec": 438,
         "p75_sec": 531,
         "n": 20
       },
@@ -1722,9 +1759,9 @@
       ],
       "schedule": "At 00:15 UTC",
       "last_run": {
-        "start": "2026-11-23T00:15:02.686000Z",
-        "end": "2026-11-23T00:25:17.723000Z",
-        "duration_min": 10,
+        "start": "2026-11-24T00:15:02.588000Z",
+        "end": "2026-11-24T00:23:58.003000Z",
+        "duration_min": 8,
         "status": "success"
       },
       "tags": [
@@ -1751,8 +1788,8 @@
           "container": "projects",
           "prefix": "hdx-floodscan/intermediate",
           "stage": "dev",
-          "blob_size_mb": 75.05,
-          "blob_count": 172
+          "blob_size_mb": 75.04,
+          "blob_count": 173
         }
       ]
     },
@@ -1905,9 +1942,9 @@
       ],
       "schedule": "At 03:37 UTC",
       "last_run": {
-        "start": "2026-11-23T03:37:02.145000Z",
-        "end": "2026-11-23T03:55:46.711000Z",
-        "duration_min": 18,
+        "start": "2026-11-24T03:37:01.486000Z",
+        "end": "2026-11-24T03:53:16.712000Z",
+        "duration_min": 16,
         "status": "success"
       },
       "tags": [
@@ -1921,8 +1958,8 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 1086,
-        "p25_sec": 1007,
+        "median_sec": 1083,
+        "p25_sec": 992,
         "p75_sec": 1132,
         "n": 20
       },
@@ -2021,7 +2058,7 @@
             },
             "refreshed_at": {
               "min": "2026-11-22T03:44:21.966324Z",
-              "max": "2026-11-23T03:45:31.734443Z"
+              "max": "2026-11-24T03:44:52.434577Z"
             }
           },
           "stage": "dev"
@@ -2120,8 +2157,8 @@
               "max": "2027-09-30"
             },
             "refreshed_at": {
-              "min": "2026-11-23T03:51:08.745685Z",
-              "max": "2026-11-23T03:51:08.745685Z"
+              "min": "2026-11-24T03:49:25.117049Z",
+              "max": "2026-11-24T03:49:25.117049Z"
             }
           },
           "stage": "dev"
@@ -2189,7 +2226,7 @@
             },
             "refreshed_at": {
               "min": "2026-10-08T03:56:00.527015Z",
-              "max": "2026-11-23T03:54:15.407351Z"
+              "max": "2026-11-24T03:51:55.174888Z"
             }
           },
           "stage": "dev"
@@ -2216,9 +2253,9 @@
       ],
       "schedule": "At 04:52 UTC",
       "last_run": {
-        "start": "2026-11-23T04:52:01.499000Z",
-        "end": "2026-11-23T05:19:29.981000Z",
-        "duration_min": 27,
+        "start": "2026-11-24T04:52:02.468000Z",
+        "end": "2026-11-24T05:24:06.339000Z",
+        "duration_min": 32,
         "status": "success"
       },
       "tags": [
@@ -2232,8 +2269,8 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 1944,
-        "p25_sec": 1737,
+        "median_sec": 1952,
+        "p25_sec": 1782,
         "p75_sec": 2074,
         "n": 20
       },
@@ -2400,7 +2437,7 @@
               "nullable": true
             }
           ],
-          "row_count": 1345205,
+          "row_count": 1345300,
           "size_gb": 1.08,
           "timestamp_ranges": {
             "projection_start": {
@@ -2424,8 +2461,8 @@
               "max": "2026-11-10T23:35:05Z"
             },
             "refreshed_at": {
-              "min": "2026-11-23T04:57:44.208380Z",
-              "max": "2026-11-23T04:57:44.208380Z"
+              "min": "2026-11-24T05:01:25.993297Z",
+              "max": "2026-11-24T05:01:25.993297Z"
             }
           },
           "stage": "dev"
@@ -2555,9 +2592,9 @@
       ],
       "schedule": "At 04:17 UTC",
       "last_run": {
-        "start": "2026-11-23T04:17:02.218000Z",
-        "end": "2026-11-23T04:51:04.791000Z",
-        "duration_min": 34,
+        "start": "2026-11-24T04:17:02.380000Z",
+        "end": "2026-11-24T04:47:09.203000Z",
+        "duration_min": 30,
         "status": "success"
       },
       "tags": [
@@ -2723,7 +2760,7 @@
             },
             "refreshed_at": {
               "min": "2026-11-22T02:54:56.154433Z",
-              "max": "2026-11-23T04:29:43.680612Z"
+              "max": "2026-11-24T04:28:13.367873Z"
             }
           },
           "stage": "dev"
@@ -2801,7 +2838,7 @@
           "timestamp_ranges": {
             "refreshed_at": {
               "min": "2026-11-22T02:59:35.768483Z",
-              "max": "2026-11-23T04:29:43.807461Z"
+              "max": "2026-11-24T04:28:13.458639Z"
             }
           },
           "stage": "dev"
@@ -2902,7 +2939,7 @@
               "nullable": true
             }
           ],
-          "row_count": 1248360,
+          "row_count": 1252068,
           "size_mb": 527.88,
           "timestamp_ranges": {
             "reference_period_start": {
@@ -2914,8 +2951,8 @@
               "max": "2026-12-31"
             },
             "refreshed_at": {
-              "min": "2026-11-23T04:39:15.347038Z",
-              "max": "2026-11-23T04:39:15.347038Z"
+              "min": "2026-11-24T04:36:26.710652Z",
+              "max": "2026-11-24T04:36:26.710652Z"
             }
           },
           "stage": "dev"
@@ -2991,8 +3028,8 @@
           "size_mb": 1.9,
           "timestamp_ranges": {
             "refreshed_at": {
-              "min": "2026-11-23T04:34:54.778492Z",
-              "max": "2026-11-23T04:34:54.778492Z"
+              "min": "2026-11-24T04:30:26.858728Z",
+              "max": "2026-11-24T04:30:26.858728Z"
             }
           },
           "stage": "dev"
@@ -3086,8 +3123,8 @@
           "size_mb": 2.93,
           "timestamp_ranges": {
             "refreshed_at": {
-              "min": "2026-11-23T04:34:57.260449Z",
-              "max": "2026-11-23T04:34:57.260449Z"
+              "min": "2026-11-24T04:30:29.119797Z",
+              "max": "2026-11-24T04:30:29.119797Z"
             }
           },
           "stage": "dev"
@@ -3201,15 +3238,15 @@
             }
           ],
           "row_count": 3599455,
-          "size_mb": 946.73,
+          "size_mb": 956.08,
           "timestamp_ranges": {
             "snapshot_date": {
               "min": "2026-08-10",
-              "max": "2026-11-23"
+              "max": "2026-11-24"
             },
             "refreshed_at": {
               "min": "2026-08-10T20:02:07.363522Z",
-              "max": "2026-11-23T04:30:45.177506Z"
+              "max": "2026-11-24T04:29:05.424384Z"
             }
           },
           "stage": "dev"
@@ -3290,16 +3327,16 @@
               "nullable": true
             }
           ],
-          "row_count": 31077,
-          "size_mb": 7.52,
+          "row_count": 32732,
+          "size_mb": 7.57,
           "timestamp_ranges": {
             "snapshot_date": {
               "min": "2026-08-11",
-              "max": "2026-11-23"
+              "max": "2026-11-24"
             },
             "refreshed_at": {
               "min": "2026-08-11T19:16:10.236870Z",
-              "max": "2026-11-23T04:31:02.889808Z"
+              "max": "2026-11-24T04:29:21.232712Z"
             }
           },
           "stage": "dev"
@@ -3345,11 +3382,11 @@
           "timestamp_ranges": {
             "snapshot_date": {
               "min": "2026-08-10",
-              "max": "2026-11-23"
+              "max": "2026-11-24"
             },
             "refreshed_at": {
               "min": "2026-08-10T20:02:23.486976Z",
-              "max": "2026-11-23T04:31:03.274552Z"
+              "max": "2026-11-24T04:29:21.632421Z"
             }
           },
           "stage": "dev"
@@ -3536,7 +3573,7 @@
             },
             "refreshed_at": {
               "min": "2026-11-22T02:54:56.154433Z",
-              "max": "2026-11-23T04:29:43.680612Z"
+              "max": "2026-11-24T04:28:13.367873Z"
             }
           },
           "stage": "dev"
@@ -3614,7 +3651,7 @@
           "timestamp_ranges": {
             "refreshed_at": {
               "min": "2026-11-22T02:59:35.768483Z",
-              "max": "2026-11-23T04:29:43.807461Z"
+              "max": "2026-11-24T04:28:13.458639Z"
             }
           },
           "stage": "dev"
@@ -3649,9 +3686,9 @@
       ],
       "schedule": "At 13:00 UTC",
       "last_run": {
-        "start": "2026-11-22T13:00:05.142000Z",
-        "end": "2026-11-22T13:18:32.351000Z",
-        "duration_min": 18,
+        "start": "2026-11-23T13:00:08.081000Z",
+        "end": "2026-11-23T13:27:07.875000Z",
+        "duration_min": 26,
         "status": "success"
       },
       "tags": [
@@ -3665,9 +3702,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 1143,
+        "median_sec": 1153,
         "p25_sec": 1055,
-        "p75_sec": 1316,
+        "p75_sec": 1442,
         "n": 20
       },
       "output_schemas": [
@@ -3806,7 +3843,7 @@
             }
           ],
           "row_count": 1650,
-          "size_mb": 4.82,
+          "size_mb": 4.83,
           "timestamp_ranges": {
             "erc_endorsement_date": {
               "min": "2006-03-15",
@@ -4359,7 +4396,7 @@
             },
             "updated_at": {
               "min": "2026-11-06T13:21:38.121366Z",
-              "max": "2026-11-22T13:17:52.712901Z"
+              "max": "2026-11-23T13:16:50.679261Z"
             }
           },
           "stage": "dev"
@@ -4426,12 +4463,12 @@
               "nullable": false
             }
           ],
-          "row_count": 3143,
+          "row_count": 3142,
           "size_mb": 0.87,
           "timestamp_ranges": {
             "updated_at": {
-              "min": "2026-11-22T13:17:52.712901Z",
-              "max": "2026-11-22T13:17:52.712901Z"
+              "min": "2026-11-23T13:16:50.679261Z",
+              "max": "2026-11-23T13:16:50.679261Z"
             }
           },
           "stage": "dev"
@@ -4652,9 +4689,9 @@
       ],
       "schedule": "At 20:00 UTC",
       "last_run": {
-        "start": "2026-11-22T20:00:05.946000Z",
-        "end": "2026-11-22T20:20:18.558000Z",
-        "duration_min": 20,
+        "start": "2026-11-23T20:00:10.787000Z",
+        "end": "2026-11-23T20:30:15.125000Z",
+        "duration_min": 30,
         "status": "success"
       },
       "tags": [
@@ -4715,19 +4752,19 @@
           "timestamp_ranges": {
             "issued_time": {
               "min": "2024-09-10T23:38:34.150140Z",
-              "max": "2026-11-22T20:12:55.301219Z"
+              "max": "2026-11-23T20:01:32.201714Z"
             },
             "monitoring_date": {
               "min": "2024-09-10",
-              "max": "2026-11-22"
+              "max": "2026-11-23"
             },
             "issued_date": {
               "min": "2024-09-08",
-              "max": "2026-11-22"
+              "max": "2026-11-23"
             },
             "valid_date": {
               "min": "2024-09-08",
-              "max": "2026-12-03"
+              "max": "2026-12-04"
             }
           },
           "stage": "dev"
@@ -4738,8 +4775,8 @@
           "container": "projects",
           "prefix": "ds-aa-nga-flooding/monitoring",
           "stage": "dev",
-          "blob_size_mb": 75.88,
-          "blob_count": 359
+          "blob_size_mb": 76.22,
+          "blob_count": 361
         }
       ]
     },
@@ -4758,9 +4795,9 @@
       ],
       "schedule": "At 01:30 UTC",
       "last_run": {
-        "start": "2026-11-23T01:30:02.079000Z",
-        "end": "2026-11-23T01:38:38.547000Z",
-        "duration_min": 8,
+        "start": "2026-11-24T01:30:02.445000Z",
+        "end": "2026-11-24T01:40:31.831000Z",
+        "duration_min": 10,
         "status": "success"
       },
       "tags": [
@@ -4787,8 +4824,8 @@
           "container": "projects",
           "prefix": "ds-aa-nga-flooding/monitoring",
           "stage": "dev",
-          "blob_size_mb": 75.88,
-          "blob_count": 359
+          "blob_size_mb": 76.22,
+          "blob_count": 361
         }
       ]
     },
@@ -4811,9 +4848,9 @@
       ],
       "schedule": "At 23:15 UTC",
       "last_run": {
-        "start": "2026-11-22T23:15:03.244000Z",
-        "end": "2026-11-22T23:44:53.247000Z",
-        "duration_min": 29,
+        "start": "2026-11-23T23:15:01.910000Z",
+        "end": "2026-11-23T23:43:21.681000Z",
+        "duration_min": 28,
         "status": "success"
       },
       "tags": [
@@ -4829,8 +4866,8 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 1696,
-        "p25_sec": 1587,
+        "median_sec": 1708,
+        "p25_sec": 1588,
         "p75_sec": 1842,
         "n": 20
       },
@@ -4871,7 +4908,7 @@
           "timestamp_ranges": {
             "valid_date": {
               "min": "1998-01-12",
-              "max": "2026-11-21"
+              "max": "2026-11-22"
             }
           },
           "stage": "prod"
@@ -4907,12 +4944,12 @@
               "precision": 24
             }
           ],
-          "row_count": 31617,
+          "row_count": 31620,
           "size_mb": 6.6,
           "timestamp_ranges": {
             "valid_date": {
               "min": "1998-01-12",
-              "max": "2026-11-21"
+              "max": "2026-11-22"
             }
           },
           "stage": "prod"
@@ -4952,8 +4989,8 @@
           "size_mb": 0.19,
           "timestamp_ranges": {
             "valid_date": {
-              "min": "2026-11-21T00:00:00",
-              "max": "2026-11-21T00:00:00"
+              "min": "2026-11-22T00:00:00",
+              "max": "2026-11-22T00:00:00"
             }
           },
           "stage": "prod"
@@ -4992,8 +5029,8 @@
           "size_mb": 0.02,
           "timestamp_ranges": {
             "valid_date": {
-              "min": "2026-11-21T00:00:00",
-              "max": "2026-11-21T00:00:00"
+              "min": "2026-11-22T00:00:00",
+              "max": "2026-11-22T00:00:00"
             }
           },
           "stage": "prod"
@@ -5005,7 +5042,7 @@
           "prefix": "ds-floodexposure-monitoring/processed/flood_exposure",
           "stage": "prod",
           "blob_size_gb": 16.44,
-          "blob_count": 147565
+          "blob_count": 147579
         }
       ]
     },
@@ -5028,9 +5065,9 @@
       ],
       "schedule": "At 20:00 UTC",
       "last_run": {
-        "start": "2026-11-22T20:00:06.189000Z",
-        "end": "2026-11-22T20:18:54.129000Z",
-        "duration_min": 18,
+        "start": "2026-11-23T20:00:10.843000Z",
+        "end": "2026-11-23T20:28:12.198000Z",
+        "duration_min": 28,
         "status": "success"
       },
       "tags": [
@@ -5046,9 +5083,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 930,
+        "median_sec": 946,
         "p25_sec": 794,
-        "p75_sec": 1028,
+        "p75_sec": 1036,
         "n": 20
       },
       "output_schemas": [
@@ -5091,15 +5128,15 @@
           "timestamp_ranges": {
             "monitoring_date": {
               "min": "2025-08-15",
-              "max": "2026-11-22"
+              "max": "2026-11-23"
             },
             "issued_date": {
               "min": "2025-08-15",
-              "max": "2026-11-22"
+              "max": "2026-11-23"
             },
             "valid_date": {
               "min": "2025-08-16",
-              "max": "2026-12-06"
+              "max": "2026-12-07"
             }
           },
           "stage": "dev"
@@ -5110,8 +5147,8 @@
           "container": "projects",
           "prefix": "pa-aa-tcd-flooding/monitoring",
           "stage": "dev",
-          "blob_size_mb": 25.4,
-          "blob_count": 186
+          "blob_size_mb": 25.5,
+          "blob_count": 187
         }
       ]
     },
@@ -5126,9 +5163,9 @@
       ],
       "schedule": "At 03:30 UTC",
       "last_run": {
-        "start": "2026-11-23T03:30:04.370000Z",
-        "end": "2026-11-23T03:38:28.042000Z",
-        "duration_min": 8,
+        "start": "2026-11-24T03:30:04.316000Z",
+        "end": "2026-11-24T03:39:30.138000Z",
+        "duration_min": 9,
         "status": "success"
       },
       "tags": [
@@ -5142,9 +5179,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 526,
-        "p25_sec": 462,
-        "p75_sec": 576,
+        "median_sec": 532,
+        "p25_sec": 494,
+        "p75_sec": 581,
         "n": 20
       },
       "output_schemas": [],
@@ -5153,8 +5190,8 @@
           "container": "projects",
           "prefix": "ds-aa-tracking/snapshot",
           "stage": "dev",
-          "blob_size_mb": 353.36,
-          "blob_count": 2378
+          "blob_size_mb": 356.84,
+          "blob_count": 2416
         }
       ]
     },
@@ -5169,9 +5206,9 @@
       ],
       "schedule": "At 16:00, only on Monday UTC",
       "last_run": {
-        "start": "2026-11-19T21:55:25.003000Z",
-        "end": "2026-11-19T23:48:25.578000Z",
-        "duration_min": 113,
+        "start": "2026-11-23T16:00:28.477000Z",
+        "end": "2026-11-23T17:06:21.070000Z",
+        "duration_min": 65,
         "status": "success"
       },
       "tags": [
@@ -5187,8 +5224,8 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 4992,
-        "p25_sec": 4662,
+        "median_sec": 4734,
+        "p25_sec": 4492,
         "p75_sec": 6479,
         "n": 20
       },
@@ -5381,12 +5418,12 @@
               "comment": "Point geometry in WGS84 (EPSG:4326)"
             }
           ],
-          "row_count": 237888,
-          "size_mb": 183.43,
+          "row_count": 237920,
+          "size_mb": 189.29,
           "timestamp_ranges": {
             "valid_time": {
               "min": "1848-01-11T06:00:00",
-              "max": "2026-11-17T00:00:00"
+              "max": "2026-11-22T00:00:00"
             }
           },
           "stage": "prod"
@@ -5405,9 +5442,9 @@
       ],
       "schedule": "At 22:00 UTC",
       "last_run": {
-        "start": "2026-11-22T22:00:48.274000Z",
-        "end": "2026-11-22T22:10:19.191000Z",
-        "duration_min": 9,
+        "start": "2026-11-23T22:00:47.800000Z",
+        "end": "2026-11-23T22:08:20.086000Z",
+        "duration_min": 7,
         "status": "success"
       },
       "tags": [
@@ -5423,8 +5460,8 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 494,
-        "p25_sec": 470,
+        "median_sec": 487,
+        "p25_sec": 467,
         "p75_sec": 524,
         "n": 20
       },
@@ -5567,8 +5604,8 @@
       ],
       "schedule": "At 04:15, 10:15, 16:15 and 22:15 UTC",
       "last_run": {
-        "start": "2026-11-23T04:15:02.062000Z",
-        "end": "2026-11-23T04:25:15.565000Z",
+        "start": "2026-11-24T04:15:02.780000Z",
+        "end": "2026-11-24T04:25:11.204000Z",
         "duration_min": 10,
         "status": "success"
       },
@@ -5585,9 +5622,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 558,
-        "p25_sec": 518,
-        "p75_sec": 592,
+        "median_sec": 552,
+        "p25_sec": 516,
+        "p75_sec": 582,
         "n": 20
       },
       "output_schemas": [],
@@ -5636,9 +5673,9 @@
       ],
       "schedule": "At 03:30, 09:30, 15:30 and 21:30 UTC",
       "last_run": {
-        "start": "2026-11-23T03:30:04.026000Z",
-        "end": "2026-11-23T03:36:10.536000Z",
-        "duration_min": 6,
+        "start": "2026-11-24T03:30:03.226000Z",
+        "end": "2026-11-24T03:38:57.192000Z",
+        "duration_min": 8,
         "status": "success"
       },
       "tags": [
@@ -5654,9 +5691,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 396,
-        "p25_sec": 356,
-        "p75_sec": 537,
+        "median_sec": 377,
+        "p25_sec": 352,
+        "p75_sec": 502,
         "n": 20
       },
       "output_schemas": [
@@ -6068,9 +6105,9 @@
       ],
       "schedule": "At 03:00, 09:00, 15:00 and 21:00 UTC",
       "last_run": {
-        "start": "2026-11-23T03:00:02.280000Z",
-        "end": "2026-11-23T03:09:58.773000Z",
-        "duration_min": 9,
+        "start": "2026-11-24T03:00:04.494000Z",
+        "end": "2026-11-24T03:10:16.868000Z",
+        "duration_min": 10,
         "status": "success"
       },
       "tags": [
@@ -6088,7 +6125,7 @@
       "duration": {
         "median_sec": 604,
         "p25_sec": 562,
-        "p75_sec": 690,
+        "p75_sec": 678,
         "n": 20
       },
       "output_schemas": [
@@ -6295,7 +6332,7 @@
           "timestamp_ranges": {
             "last_updated": {
               "min": "2026-05-12T17:17:51.904216",
-              "max": "2026-11-23T03:09:27.975431"
+              "max": "2026-11-24T03:09:44.907023"
             }
           },
           "stage": "prod"
@@ -6314,8 +6351,8 @@
       ],
       "schedule": "Triggered by NHC Pipeline, [dev adm_tdowning] NHC Pipeline",
       "last_run": {
-        "start": "2026-11-23T03:34:54.269000Z",
-        "end": "2026-11-23T03:44:09.416000Z",
+        "start": "2026-11-24T03:37:41.083000Z",
+        "end": "2026-11-24T03:47:08.735000Z",
         "duration_min": 9,
         "status": "success"
       },
@@ -6332,9 +6369,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 556,
-        "p25_sec": 535,
-        "p75_sec": 578,
+        "median_sec": 548,
+        "p25_sec": 507,
+        "p75_sec": 567,
         "n": 20
       },
       "output_schemas": [],
@@ -6351,9 +6388,9 @@
       ],
       "schedule": "At 17:15 UTC",
       "last_run": {
-        "start": "2026-11-22T17:15:02.772000Z",
-        "end": "2026-11-22T17:27:10.313000Z",
-        "duration_min": 12,
+        "start": "2026-11-23T17:15:03.796000Z",
+        "end": "2026-11-23T17:24:39.496000Z",
+        "duration_min": 9,
         "status": "success"
       },
       "tags": [
@@ -6369,9 +6406,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 497,
-        "p25_sec": 433,
-        "p75_sec": 580,
+        "median_sec": 520,
+        "p25_sec": 460,
+        "p75_sec": 582,
         "n": 20
       },
       "output_schemas": [],
@@ -6392,8 +6429,8 @@
       ],
       "schedule": "At 04:15, 10:15, 16:15 and 22:15 UTC",
       "last_run": {
-        "start": "2026-11-23T04:15:01.982000Z",
-        "end": "2026-11-23T04:23:08.671000Z",
+        "start": "2026-11-24T04:15:02.638000Z",
+        "end": "2026-11-24T04:23:31.143000Z",
         "duration_min": 8,
         "status": "success"
       },
@@ -6410,9 +6447,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 448,
-        "p25_sec": 436,
-        "p75_sec": 486,
+        "median_sec": 444,
+        "p25_sec": 425,
+        "p75_sec": 485,
         "n": 20
       },
       "output_schemas": [],
@@ -6437,9 +6474,9 @@
       ],
       "schedule": "At 20:00 UTC",
       "last_run": {
-        "start": "2026-11-22T23:00:37.884000Z",
-        "end": "2026-11-22T23:20:58.013000Z",
-        "duration_min": 20,
+        "start": "2026-11-23T23:00:37.758000Z",
+        "end": "2026-11-23T23:18:47.501000Z",
+        "duration_min": 18,
         "status": "success"
       },
       "tags": [
@@ -6455,9 +6492,9 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 1160,
-        "p25_sec": 1102,
-        "p75_sec": 1227,
+        "median_sec": 1154,
+        "p25_sec": 1092,
+        "p75_sec": 1212,
         "n": 20
       },
       "output_schemas": [
@@ -6539,7 +6576,7 @@
           "timestamp_ranges": {
             "valid_date": {
               "min": "1998-01-12",
-              "max": "2026-11-21"
+              "max": "2026-11-22"
             }
           },
           "stage": "prod"
@@ -6551,7 +6588,7 @@
           "prefix": "floodscan/daily/v5/processed",
           "stage": "prod",
           "blob_size_gb": 3.94,
-          "blob_count": 10543
+          "blob_count": 10544
         }
       ]
     },
@@ -6696,9 +6733,9 @@
       ],
       "schedule": "At 14:40 UTC",
       "last_run": {
-        "start": "2026-11-22T14:40:57.828000Z",
-        "end": "2026-11-22T15:08:58.098000Z",
-        "duration_min": 28,
+        "start": "2026-11-23T14:40:58.254000Z",
+        "end": "2026-11-23T15:06:14.406000Z",
+        "duration_min": 25,
         "status": "success"
       },
       "tags": [
@@ -6712,8 +6749,8 @@
         "Job Compute (single node)"
       ],
       "duration": {
-        "median_sec": 1646,
-        "p25_sec": 1563,
+        "median_sec": 1638,
+        "p25_sec": 1555,
         "p75_sec": 1731,
         "n": 20
       },
@@ -6791,7 +6828,7 @@
           "timestamp_ranges": {
             "valid_date": {
               "min": "1998-01-01",
-              "max": "2026-11-21"
+              "max": "2026-11-22"
             }
           },
           "stage": "prod"
@@ -6802,8 +6839,8 @@
           "container": "raster",
           "prefix": "imerg/daily/late/v7/processed",
           "stage": "prod",
-          "blob_size_gb": 156.46,
-          "blob_count": 10553
+          "blob_size_gb": 156.47,
+          "blob_count": 10554
         }
       ]
     },
